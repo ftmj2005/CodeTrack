@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeTrack · contact</title>
+  <style>
+    /* ===== RESET & GLOBAL (same design language as main page) ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 80% 10%, #0b0d1e, #030514);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow-x: hidden;
+      color: #eef5ff;
+      padding: 1.5rem;
+    }
+
+    /* subtle animated grid overlay (same as home) */
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(0, 255, 196, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 200, 0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+      z-index: 0;
+      animation: gridPulse 12s infinite alternate;
+    }
+
+    @keyframes gridPulse {
+      0% { opacity: 0.3; transform: scale(1); }
+      100% { opacity: 0.8; transform: scale(1.02); }
+    }
+
+    /* floating orbs (decorative) */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(100, 255, 218, 0.25), transparent 70%);
+      filter: blur(55px);
+      z-index: 0;
+      animation: floatOrb 20s infinite ease-in-out;
+    }
+
+    .orb1 {
+      width: 350px;
+      height: 350px;
+      top: -100px;
+      right: -100px;
+      background: radial-gradient(circle at 20% 20%, #4effd8, #a685ff);
+      opacity: 0.25;
+      animation-duration: 27s;
+    }
+
+    .orb2 {
+      width: 450px;
+      height: 450px;
+      bottom: -150px;
+      left: -80px;
+      background: radial-gradient(circle at 70% 30%, #a685ff, #1a6d8a);
+      opacity: 0.2;
+      animation-duration: 32s;
+      animation-delay: -5s;
+    }
+
+    .orb3 {
+      width: 200px;
+      height: 200px;
+      top: 20%;
+      left: 40%;
+      background: #ffb62a;
+      filter: blur(65px);
+      opacity: 0.1;
+      animation: floatOrb2 18s infinite alternate;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(40px, 30px) scale(1.1); }
+      100% { transform: translate(-20px, -20px) scale(0.95); }
+    }
+
+    @keyframes floatOrb2 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-70px, 40px) scale(1.3); }
+    }
+
+    /* main contact card – glassmorphic */
+    .contact-card {
+      position: relative;
+      z-index: 20;
+      max-width: 700px;
+      width: 100%;
+      background: rgba(10, 20, 30, 0.45);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(80, 255, 200, 0.2);
+      border-radius: 3.5rem 1.5rem 3.5rem 1.5rem;
+      box-shadow: 0 30px 50px -20px rgba(0,0,0,0.8), 0 0 0 1px rgba(0, 255, 200, 0.1) inset, 0 0 30px rgba(0, 255, 200, 0.2);
+      padding: 3rem 2.8rem;
+      transition: all 0.3s ease;
+      animation: cardGlow 5s infinite alternate;
+    }
+
+    @keyframes cardGlow {
+      0% { box-shadow: 0 30px 50px -20px #000000, 0 0 0 1px rgba(0, 255, 200, 0.2) inset, 0 0 25px rgba(0, 255, 200, 0.15); }
+      100% { box-shadow: 0 30px 60px -10px #001f1a, 0 0 0 2px rgba(110, 255, 215, 0.4) inset, 0 0 45px #1affd0; }
+    }
+
+    /* headline */
+    h1 {
+      font-size: clamp(3rem, 10vw, 5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #ffffff, #baffe8, #9ad0ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 0 10px rgba(0, 255, 200, 0.4);
+      animation: textGlitch 4s infinite;
+      display: inline-block;
+    }
+
+    @keyframes textGlitch {
+      0%, 100% { transform: skew(0deg, 0deg); opacity: 1; text-shadow: 0 0 10px cyan; }
+      95% { transform: skew(0.5deg, -0.3deg); text-shadow: 2px 0 2px #ff66b2, -2px 0 2px #66ffb2; }
+      96% { transform: skew(-0.8deg, 0.5deg); }
+    }
+
+    /* underline effect */
+    .glow-underline {
+      width: 150px;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, #2affc0, #b477ff, #2affc0, transparent);
+      border-radius: 4px;
+      margin: 0.75rem 0 2rem 0;
+      animation: slideShine 5s infinite;
+      background-size: 300% 100%;
+    }
+
+    @keyframes slideShine {
+      0% { background-position: 0% 0%; opacity: 0.6; }
+      50% { background-position: 100% 0%; opacity: 1; }
+      100% { background-position: 0% 0%; opacity: 0.6; }
+    }
+
+    /* intro text */
+    .intro {
+      font-size: 1.3rem;
+      margin-bottom: 2.5rem;
+      color: #c7ffee;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0, 30, 20, 0.25);
+      padding: 0.6rem 1.8rem;
+      border-radius: 60px;
+      width: fit-content;
+      border: 1px solid rgba(0, 255, 200, 0.2);
+      animation: popIn 1s ease-out;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.8) translateY(20px); filter: blur(4px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+    }
+
+    .pulse-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      background: #32ffc8;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #5effd5;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.3); background: #c57eff; box-shadow: 0 0 20px #b76eff; }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* contact form */
+    .form-group {
+      margin-bottom: 1.8rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: formFade 0.6s forwards;
+    }
+
+    .form-group:nth-child(1) { animation-delay: 0.2s; }
+    .form-group:nth-child(2) { animation-delay: 0.35s; }
+    .form-group:nth-child(3) { animation-delay: 0.5s; }
+    .form-group:nth-child(4) { animation-delay: 0.65s; }
+
+    @keyframes formFade {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      color: #b5ffe6;
+      text-transform: uppercase;
+      font-weight: 300;
+    }
+
+    input, textarea {
+      width: 100%;
+      background: rgba(0, 20, 18, 0.6);
+      border: 1px solid rgba(42, 255, 184, 0.25);
+      border-radius: 1.2rem 0.3rem 1.2rem 0.3rem;
+      padding: 1rem 1.2rem;
+      font-size: 1.1rem;
+      color: #ffffff;
+      outline: none;
+      transition: all 0.3s ease;
+      font-family: inherit;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #2affb6;
+      box-shadow: 0 0 20px rgba(42, 255, 182, 0.4);
+      background: rgba(10, 40, 35, 0.8);
+      transform: scale(1.02);
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    /* animated button */
+    .btn-send {
+      background: transparent;
+      border: 2px solid #2affb6;
+      color: #2affb6;
+      font-size: 1.5rem;
+      font-weight: 600;
+      padding: 0.9rem 2.2rem;
+      border-radius: 3rem 0.5rem 3rem 0.5rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 1.2rem;
+      letter-spacing: 2px;
+      backdrop-filter: blur(5px);
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      animation: btnPulse 3s infinite;
+    }
+
+    .btn-send:hover {
+      background: #2affb6;
+      color: #031009;
+      box-shadow: 0 0 35px #2affb6;
+      border-color: #ffffff;
+      transform: scale(1.02);
+    }
+
+    @keyframes btnPulse {
+      0% { box-shadow: 0 0 5px #2affb6; }
+      50% { box-shadow: 0 0 25px #2affb6; }
+      100% { box-shadow: 0 0 5px #2affb6; }
+    }
+
+    /* contact details with hover effects */
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      margin: 2.5rem 0 1.2rem;
+      padding-top: 1.5rem;
+      border-top: 1px dashed rgba(0, 255, 200, 0.3);
+    }
+
+    .info-item {
+      flex: 1 1 140px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 1.2rem 0.5rem;
+      border-radius: 1.5rem 0.3rem 1.5rem 0.3rem;
+      background: rgba(0, 30, 25, 0.35);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(42, 255, 184, 0.15);
+      transition: all 0.25s;
+      animation: slideUp 0.6s backwards;
+    }
+
+    .info-item:nth-child(1) { animation-delay: 0.8s; }
+    .info-item:nth-child(2) { animation-delay: 0.95s; }
+    .info-item:nth-child(3) { animation-delay: 1.1s; }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .info-item:hover {
+      border-color: #2affb6;
+      transform: translateY(-6px) scale(1.02);
+      background: rgba(20, 60, 50, 0.7);
+      box-shadow: 0 10px 20px -10px #1affd0;
+    }
+
+    .info-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.4rem;
+      filter: drop-shadow(0 0 8px #1affd0);
+      animation: iconWiggle 3s infinite;
+    }
+
+    @keyframes iconWiggle {
+      0%,100% { transform: rotate(0deg); }
+      25% { transform: rotate(5deg); }
+      75% { transform: rotate(-5deg); }
+    }
+
+    .info-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #9affdd;
+    }
+
+    .info-detail {
+      font-weight: 600;
+      font-size: 1.2rem;
+      background: linear-gradient(145deg, #f0fff0, #c3ffe0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* back link */
+    .back-link {
+      margin-top: 2rem;
+      text-align: center;
+    }
+
+    .back-link a {
+      color: #b5ffe9;
+      text-decoration: none;
+      font-size: 1.1rem;
+      border: 1px solid rgba(42, 255, 184, 0.3);
+      padding: 0.5rem 2rem;
+      border-radius: 3rem;
+      transition: all 0.3s;
+      display: inline-block;
+      backdrop-filter: blur(4px);
+      animation: backGlow 3s infinite;
+    }
+
+    .back-link a:hover {
+      background: rgba(42, 255, 184, 0.2);
+      border-color: #2affb6;
+      box-shadow: 0 0 20px #2affb6;
+      transform: scale(1.05);
+    }
+
+    @keyframes backGlow {
+      0% { text-shadow: 0 0 2px #2affb6; }
+      50% { text-shadow: 0 0 15px #2affb6; }
+      100% { text-shadow: 0 0 2px #2affb6; }
+    }
+
+    /* responsive */
+    @media (max-width: 550px) {
+      .contact-card {
+        padding: 2rem 1.5rem;
+      }
+      .info-item {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- animated background orbs (same family) -->
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <!-- main contact card -->
+  <div class="contact-card">
+    <h1>Contact<span style="font-size: 2rem; background: none; color: #9dffd7;"> ✦</span></h1>
+    <div class="glow-underline"></div>
+
+    <div class="intro">
+      <span class="pulse-dot"></span>
+      <span>let's connect · Manjay Verma</span>
+    </div>
+
+    <!-- contact form (ui only, no actual submit) -->
+    <form>
+      <div class="form-group">
+        <label>your name</label>
+        <input type="text" placeholder="e.g., Alex Rivera" value="Manjay Verma">
+      </div>
+      <div class="form-group">
+        <label>email</label>
+        <input type="email" placeholder="hello@codetrack.dev" value="m.verma@codedev.com">
+      </div>
+      <div class="form-group">
+        <label>message</label>
+        <textarea placeholder="Your ideas, collaboration, or just say hi...">Amazing work on CodeTrack! Let's build something.</textarea>
+      </div>
+      <div class="form-group">
+        <button class="btn-send" type="button">send message ⚡</button>
+      </div>
+    </form>
+
+    <!-- contact information blocks with animation -->
+    <div class="contact-info">
+      <div class="info-item">
+        <span class="info-icon">📬</span>
+        <span class="info-label">email</span>
+        <span class="info-detail">manjay@codedev</span>
+      </div>
+      <div class="info-item">
+        <span class="info-icon">💬</span>
+        <span class="info-label">discord</span>
+        <span class="info-detail">manjay.eth</span>
+      </div>
+      <div class="info-item">
+        <span class="info-icon">🌐</span>
+        <span class="info-label">github</span>
+        <span class="info-detail">/manjayverma</span>
+      </div>
+    </div>
+
+    <!-- back to home link (mirrors contact.html behaviour) -->
+    <div class="back-link">
+      <a href="#">← back to dashboard</a>
+      <!-- in a real site you'd use: <a href="index.html">← back to dashboard</a> -->
+    </div>
+  </div>
+</body>
+</html>
